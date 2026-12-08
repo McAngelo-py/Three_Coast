@@ -375,7 +375,6 @@ async function adminPostsHandler(req, res) {
         SELECT id, title, body, image_url, status, created_at, updated_at
         FROM news_posts
         ORDER BY created_at DESC
-        LIMIT 100
       `;
       return sendJson(res, 200, { posts });
     }
@@ -390,10 +389,10 @@ async function adminPostsHandler(req, res) {
     if (req.method === 'POST') {
       if (typeof body.title !== 'string' ||
           body.title.trim().length === 0 ||
-          body.title.trim().length > 100 ||
+          body.title.trim().length > 200 ||
           typeof body.body !== 'string' ||
           body.body.trim().length === 0 ||
-          body.body.trim().length > 3000 ||
+          body.body.trim().length > 10000 ||
           (body.status !== undefined && !['draft', 'published'].includes(body.status)) ||
           !isCloudinaryImageUrl(body.imageUrl)) {
         return sendJson(res, 400, { error: 'Enter a title, post text, valid publication status, and a valid Cloudinary image URL if adding an image.' });
@@ -428,10 +427,10 @@ async function adminPostsHandler(req, res) {
     if (req.method === 'PATCH') {
       if (typeof body.title !== 'string' ||
           body.title.trim().length === 0 ||
-          body.title.trim().length > 100 ||
+          body.title.trim().length > 200 ||
           typeof body.body !== 'string' ||
           body.body.trim().length === 0 ||
-          body.body.trim().length > 3000 ||
+          body.body.trim().length > 10000 ||
           !['draft', 'published'].includes(body.status) ||
           !isCloudinaryImageUrl(body.imageUrl)) {
         return sendJson(res, 400, { error: 'Enter a title, post text, valid publication status, and a valid Cloudinary image URL if adding an image.' });
@@ -1079,7 +1078,6 @@ async function postsHandler(req, res) {
       FROM news_posts
       WHERE status = 'published'
       ORDER BY created_at DESC
-      LIMIT 30
     `;
 
     res.setHeader('Cache-Control', 'no-store');
