@@ -726,6 +726,10 @@ if (window.location.protocol !== 'file:') {
       data.posts.forEach(function (post) {
         var article = document.createElement('article');
         article.className = 'news-card';
+        article.dataset.postId = post.id;
+        article.tabIndex = 0;
+        article.setAttribute('role', 'button');
+        article.setAttribute('aria-pressed', 'false');
 
         if (post.image_url) {
           var image = document.createElement('img');
@@ -750,6 +754,18 @@ if (window.location.protocol !== 'file:') {
         copy.appendChild(title);
         copy.appendChild(body);
         article.appendChild(copy);
+
+        var togglePost = function () {
+          var selected = article.classList.toggle('is-selected');
+          article.setAttribute('aria-pressed', String(selected));
+        };
+        article.addEventListener('click', togglePost);
+        article.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            togglePost();
+          }
+        });
         grid.appendChild(article);
       });
       section.hidden = false;
