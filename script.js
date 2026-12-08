@@ -119,6 +119,34 @@ document.getElementById('f').addEventListener('submit', function (event) {
 var shirtModal = document.getElementById('shirt-modal');
 var shirtModalImage = document.getElementById('shirt-modal-image');
 var shirtModalTitle = document.getElementById('shirt-modal-title');
+var newsPostModal = document.getElementById('news-post-modal');
+var newsPostImage = document.getElementById('news-post-image');
+var newsPostDate = document.getElementById('news-post-date');
+var newsPostTitle = document.getElementById('news-post-title');
+var newsPostBody = document.getElementById('news-post-body');
+
+function openNewsPost(post) {
+  newsPostImage.hidden = !post.image_url;
+  newsPostImage.src = post.image_url || '';
+  newsPostDate.hidden = !post.created_at;
+  newsPostDate.dateTime = post.created_at || '';
+  newsPostDate.textContent = post.created_at
+    ? new Date(post.created_at).toLocaleDateString()
+    : '';
+  newsPostTitle.textContent = post.title;
+  newsPostBody.textContent = post.body;
+  newsPostModal.showModal();
+}
+
+document.querySelector('[data-close-news-post]').addEventListener('click', function () {
+  newsPostModal.close();
+});
+
+newsPostModal.addEventListener('click', function (event) {
+  if (event.target === newsPostModal) {
+    newsPostModal.close();
+  }
+});
 
 var productGrid = document.querySelector('#shop .grid');
 var productModal = document.getElementById('product-modal');
@@ -726,10 +754,9 @@ if (window.location.protocol !== 'file:') {
       data.posts.forEach(function (post) {
         var article = document.createElement('article');
         article.className = 'news-card';
-        article.dataset.postId = post.id;
         article.tabIndex = 0;
         article.setAttribute('role', 'button');
-        article.setAttribute('aria-pressed', 'false');
+        article.setAttribute('aria-haspopup', 'dialog');
 
         if (post.image_url) {
           var image = document.createElement('img');
@@ -755,15 +782,13 @@ if (window.location.protocol !== 'file:') {
         copy.appendChild(body);
         article.appendChild(copy);
 
-        var togglePost = function () {
-          var selected = article.classList.toggle('is-selected');
-          article.setAttribute('aria-pressed', String(selected));
-        };
-        article.addEventListener('click', togglePost);
+        article.addEventListener('click', function () {
+          openNewsPost(post);
+        });
         article.addEventListener('keydown', function (event) {
           if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
-            togglePost();
+            openNewsPost(post);
           }
         });
         grid.appendChild(article);
