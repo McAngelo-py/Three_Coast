@@ -704,6 +704,23 @@ tbody tr:last-child td {
   border: 1px solid var(--border);
   border-radius: 9px;
   background: var(--surface);
+  cursor: pointer;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.post-card:hover {
+  border-color: #8e9584;
+}
+
+.post-card.is-selected {
+  border: 2px solid #d7ddc8;
+  box-shadow: 0 0 0 3px rgba(215, 221, 200, 0.18), 0 10px 24px rgba(0, 0, 0, 0.18);
+  transform: translateY(-2px);
+}
+
+.post-card:focus-visible {
+  outline: 3px solid #d7ddc8;
+  outline-offset: 3px;
 }
 
 .post-card-image {
